@@ -1,0 +1,181 @@
+O sistema PCM já existente deve ser mantido integralmente e evoluído para funcionar corretamente em desktop e celular, garantindo que os dados do Plano de Produção e da SD4 fiquem visíveis no celular após serem inseridos.
+
+Nenhuma funcionalidade existente pode ser removida ou alterada.
+
+1️⃣ RESPONSIVIDADE OBRIGATÓRIA (DESKTOP + MOBILE)
+
+O sistema deve ser totalmente adaptável para celular.
+
+Requisitos de layout:
+
+Utilizar design responsivo
+
+Funcionar corretamente em telas pequenas (smartphones)
+
+Não exigir zoom manual
+
+Não quebrar tabelas nem campos
+
+Comportamento esperado no celular:
+
+Abas devem virar:
+
+Menu tipo “hambúrguer” ou
+
+Tabs verticais
+
+Campos de colagem de dados:
+
+Devem ocupar 100% da largura da tela
+
+Botões:
+
+Altura confortável para toque
+
+Fontes legíveis
+
+2️⃣ TABELAS RESPONSIVAS (MUITO IMPORTANTE)
+
+Para SD4, Plano de Produção e Consultar OPs:
+
+No celular:
+
+As tabelas devem:
+
+Ter scroll horizontal
+
+Ou permitir visualização por colunas empilhadas
+
+Nunca cortar dados importantes silenciosamente
+
+Priorizar colunas principais:
+
+OP
+
+Material (ARRUMAR)
+
+Descrição
+
+Status
+
+Estoque
+
+PC / DATA_PC
+
+3️⃣ VISUALIZAÇÃO DOS DADOS NO CELULAR
+
+Quando o usuário:
+
+Colar a SD4 no desktop
+
+Colar o Plano de Produção
+
+Abrir o sistema no celular
+
+➡️ Os mesmos dados devem aparecer automaticamente no celular, sem necessidade de colar novamente.
+
+4️⃣ SINCRONIZAÇÃO DE DADOS (DESKTOP ↔ CELULAR)
+
+⚠️ LocalStorage isolado por dispositivo NÃO é suficiente.
+
+O sistema deve implementar persistência compartilhada, utilizando uma das opções abaixo:
+
+Opção recomendada:
+
+Backend simples (Node.js / Express)
+
+Armazenamento em arquivo JSON ou memória do servidor
+
+API mínima:
+
+Salvar SD4
+
+Salvar Plano de Produção
+
+Ler SD4
+
+Ler Plano de Produção
+
+Comportamento:
+
+Dados salvos uma única vez
+
+Acessíveis:
+
+No desktop
+
+No celular
+
+Mesmo link / mesmo projeto Replit
+
+5️⃣ FLUXO DE DADOS (OBRIGATÓRIO)
+
+Usuário cola SD4 ou Plano
+
+Sistema salva no backend
+
+Qualquer dispositivo acessando o sistema:
+
+Carrega automaticamente os dados salvos
+
+Abas:
+
+Produção
+
+Consultar OPs
+
+Impressão
+
+Todas usam a mesma base de dados
+
+6️⃣ EXPERIÊNCIA NO CELULAR (UX)
+
+No mobile:
+
+A aba Consultar OPs deve ser:
+
+A mais rápida de acessar
+
+Focada em leitura
+
+Campos de busca grandes
+
+Resultado imediato
+
+Sem poluição visual
+
+7️⃣ IMPRESSÃO NÃO AFETA MOBILE
+
+A função de impressão continua igual
+
+No celular:
+
+Apenas visualização
+
+Impressão pode ser desabilitada ou escondida
+
+8️⃣ PREPARADO PARA EXPANSÃO
+
+A arquitetura deve permitir futuramente:
+
+Login por usuário
+
+Perfis
+
+Alertas
+
+Dashboard visual
+
+Sem refazer tudo.
+
+RESULTADO FINAL ESPERADO
+
+Sistema funciona em celular e desktop
+
+Dados do SD4 e Plano aparecem no celular
+
+Um único ponto de verdade dos dados
+
+Fluxo fluido para operação diária
+
+Base sólida para virar um mini-ERP

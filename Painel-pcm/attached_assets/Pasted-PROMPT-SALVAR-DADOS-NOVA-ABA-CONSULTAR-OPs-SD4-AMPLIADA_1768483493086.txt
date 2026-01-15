@@ -1,0 +1,201 @@
+PROMPT — SALVAR DADOS + NOVA ABA “CONSULTAR OPs” + SD4 AMPLIADA
+
+O sistema PCM já existente deve ser evoluído, mantendo 100% das funcionalidades atuais, e adicionando persistência de dados e uma nova aba de consulta, conforme descrito abaixo.
+
+⚠️ Não remover, não alterar e não simplificar nenhuma funcionalidade já existente.
+
+1️⃣ PERSISTÊNCIA DE DADOS (OBRIGATÓRIA)
+
+O sistema deve SALVAR os dados colados para reaproveitamento futuro.
+
+Dados que devem ser salvos:
+
+Plano de Produção Principal
+
+Base de Dados SD4
+
+Comportamento esperado:
+
+Quando o usuário colar o Plano de Produção e a SD4, os dados devem ser armazenados (localStorage ou mecanismo simples equivalente).
+
+Ao recarregar a página:
+
+O Plano de Produção deve continuar disponível
+
+A SD4 deve continuar disponível
+
+O usuário não deve precisar colar novamente toda vez.
+
+❌ Não usar banco de dados externo
+✔ Persistência local é suficiente
+
+2️⃣ NOVA ESTRUTURA DA SD4 (ATUALIZADA)
+
+A SD4 agora possui as seguintes colunas (separadas por TAB):
+
+PRODUTO
+ARRUMAR
+ARMAZEM
+DESCRICAO
+OP
+CONCATENA
+QTD_EMPENHO
+DATA DO PLANO
+DATA CORRIGIDA
+SEMANA
+Coluna1
+Coluna2
+Coluna3
+ESTOQUE
+PC
+DATA_PC
+STATUS
+
+
+⚠️ O sistema deve:
+
+Ler pelo nome do cabeçalho, não por índice fixo
+
+Ignorar colunas não utilizadas no momento
+
+Permanecer compatível com futuras colunas
+
+3️⃣ REGRAS MANTIDAS (NÃO ALTERAR)
+
+Continuam válidas:
+
+Filtro de material pela coluna ARRUMAR
+
+Exclusão por status na Coluna1:
+
+FINALIZADA
+
+EXPEDIÇÃO
+
+COMERCIAL
+
+LOGÍSTICA
+
+QUALIDADE
+
+N/D
+
+Extração de OP pela coluna CONCATENA
+
+Integração com o Plano de Produção
+
+Impressão A4 paisagem
+
+4️⃣ NOVA ABA: “CONSULTAR OPs” (OBRIGATÓRIA)
+
+Adicionar uma nova aba no painel chamada:
+
+Consultar OPs
+
+Essa aba não imprime; ela é apenas para consulta operacional.
+
+FUNCIONAMENTO DA ABA “CONSULTAR OPs”
+Entrada:
+
+Campo para informar o Código do Material (ARRUMAR)
+
+Processamento:
+
+Com base na SD4 salva no sistema, o sistema deve:
+
+Localizar todas as linhas onde:
+
+ARRUMAR === material_digitado
+
+
+Para esse material, exibir em uma tabela:
+
+OP (CONCATENA)
+
+STATUS / Coluna1
+
+ESTOQUE (coluna ESTOQUE)
+
+PC (Pedido de Compra, se existir)
+
+DATA_PC (Data do Pedido de Compra, se existir)
+
+REGRAS DA CONSULTA
+
+Mostrar todas as OPs onde o material está apontado
+
+Não filtrar por status nessa aba (mostrar tudo)
+
+Se não existir PC:
+
+Mostrar campo vazio
+
+Se não existir estoque:
+
+Mostrar zero ou vazio (não quebrar layout)
+
+5️⃣ INTERFACE DA NOVA ABA
+
+A aba “Consultar OPs” deve ter:
+
+Layout limpo
+
+Visual corporativo
+
+Tabela organizada
+
+Leitura fácil para tomada de decisão rápida
+
+6️⃣ ORGANIZAÇÃO DO PAINEL
+
+O sistema agora deve ter, no mínimo, estas abas:
+
+Produção / Impressão
+
+Fluxo SD4 → Plano → Impressão (já existente)
+
+Consultar OPs
+
+Consulta de OPs, estoque e pedidos de compra por material
+
+A navegação entre abas deve:
+
+Não recarregar a página
+
+Não apagar dados salvos
+
+7️⃣ PREPARAÇÃO PARA FUTURAS FUNÇÕES
+
+A estrutura deve permitir facilmente adicionar:
+
+Novas consultas
+
+Novos relatórios
+
+Novos filtros
+
+Novas abas
+
+Sem refatorar o sistema inteiro.
+
+RESULTADO ESPERADO
+
+Dados do Plano e SD4 salvos automaticamente
+
+Menos retrabalho diário
+
+Nova visão de consulta por material
+
+OPs + estoque + pedido de compra em um só lugar
+
+Sistema mais próximo de um PCM/ERP real
+
+IMPORTANTE
+
+Não remover funcionalidades existentes
+
+Não mudar regras de negócio já definidas
+
+Não pedir mais informações
+
+Executar exatamente como descrito

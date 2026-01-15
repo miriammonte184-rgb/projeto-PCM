@@ -1,0 +1,124 @@
+PROMPT — CORREÇÃO URGENTE: OP NÃO APARECE + DESCRIÇÃO INVISÍVEL
+
+O layout atual está compactando excessivamente a coluna OP e não está exibindo a DESCRIÇÃO, mesmo com os dados presentes no conteúdo colado. Corrija obrigatoriamente conforme as instruções abaixo.
+
+1️⃣ COLUNA OP (ERRO CRÍTICO)
+
+A coluna OP NÃO PODE SUMIR.
+
+Correções obrigatórias:
+
+Aumentar um pouco a largura da coluna OP
+
+Garantir que o código da OP apareça sempre completo
+
+Não cortar números da OP
+
+Não ocultar a coluna por falta de espaço
+
+A OP é dado crítico do PCM e tem prioridade sobre colunas secundárias.
+
+CSS obrigatório:
+
+td.op, th.op {
+  width: 90px;
+  white-space: nowrap;
+  overflow: visible;
+}
+
+2️⃣ DESCRIÇÃO DEVE SER EXIBIDA (OBRIGATÓRIO)
+
+A DESCRIÇÃO EXISTE NOS DADOS e deve ser exibida sempre.
+
+Mesmo que seja longa
+
+Mesmo que precise ser cortada visualmente
+
+Mesmo que apareça parcialmente
+
+❌ Não ocultar
+❌ Não remover
+❌ Não deixar em branco
+
+Leitura obrigatória:
+
+const descricao = colunas[7] ? colunas[7].trim() : '';
+
+
+Renderização obrigatória:
+
+<td class="descricao">${descricao}</td>
+
+3️⃣ AJUSTE DE ESPAÇO (REDISTRIBUIÇÃO CORRETA)
+
+Redistribuir o espaço das colunas para favorecer OP e DESCRIÇÃO.
+
+Reduzir agressivamente:
+
+Pedido
+
+Prog.
+
+Entrega
+
+Cód. Prod.
+
+Setor
+
+Qtd
+
+Essas colunas:
+
+Possuem dados curtos
+
+Não precisam de largura grande
+
+Não podem “roubar” espaço da OP e da Descrição
+
+4️⃣ COMPORTAMENTO VISUAL DA DESCRIÇÃO
+
+A Descrição deve:
+
+Aparecer sempre
+
+Manter a linha alinhada
+
+Cortar apenas o excesso visual, se necessário
+
+CSS obrigatório:
+
+td.descricao {
+  width: auto;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+5️⃣ LAYOUT FIXO (SEM QUEBRA)
+
+Não aumentar largura total da tabela
+
+Não aumentar altura da linha
+
+Não reduzir fonte automaticamente
+
+Apenas redistribuir espaço interno
+
+CSS obrigatório:
+
+table {
+  table-layout: fixed;
+  width: 100%;
+}
+
+6️⃣ RESULTADO ESPERADO (IGUAL À IMAGEM)
+
+Código da OP sempre visível
+
+Descrição aparecendo e legível
+
+Layout equilibrado e organizado
+
+Melhor leitura quando colar dados iguais ao exemplo da imagem
+
+Impressão fiel ao padrão do PCM

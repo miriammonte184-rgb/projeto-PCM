@@ -1,0 +1,182 @@
+PROMPT — AUTOMAÇÃO SD4 (ARRUMAR) → OPs → PLANO DE PRODUÇÃO → IMPRESSÃO
+
+Criar um sistema web para PCM que automatize o fluxo que hoje é feito manualmente no Excel usando a aba SD4.
+
+OBJETIVO
+
+Eliminar totalmente o processo manual de:
+
+pesquisar material na coluna ARRUMAR,
+
+filtrar status na coluna Coluna1,
+
+copiar OP da coluna CONCATENA,
+
+colar OP no sistema.
+
+O sistema deve fazer tudo automaticamente a partir do SD4 colado.
+
+INTERFACE OBRIGATÓRIA
+1️⃣ COMPONENTE SD4 (OBRIGATÓRIO)
+
+Criar um campo grande (textarea) exclusivo:
+
+SD4 – cole aqui TODO o conteúdo da aba SD4 exatamente como vem do Excel
+
+Requisitos:
+
+Texto bruto
+
+Com cabeçalho
+
+Separador TAB (\t)
+
+Não exigir CSV
+
+Não exigir upload de arquivo
+
+2️⃣ CAMPO CÓDIGO DO MATERIAL
+
+Criar um input simples:
+
+Código do Material (ARRUMAR)
+Exemplo:
+
+0000007138
+
+
+⚠️ Este código deve ser comparado exclusivamente com a coluna ARRUMAR da SD4.
+
+3️⃣ COMPONENTE PLANO DE PRODUÇÃO
+
+Manter o campo já existente:
+
+Plano de Produção – cole aqui exatamente como vem do Excel
+
+ESTRUTURA REAL DA SD4 (BASEADA NA IMAGEM)
+
+A SD4 possui as seguintes colunas relevantes:
+
+ARRUMAR → código do material
+
+CONCATENA → OP final a ser usada
+
+Coluna1 → status da OP
+
+Outras colunas existem, mas devem ser ignoradas.
+
+REGRAS DE PROCESSAMENTO DA SD4
+Leitura
+
+Quebrar linhas por \n
+
+Quebrar colunas por \t
+
+Identificar as colunas pelo nome do cabeçalho, não por posição fixa
+
+FILTRO 1 — MATERIAL (ARRUMAR)
+
+Selecionar apenas linhas onde:
+
+ARRUMAR === material_digitado
+
+
+Comparação literal (string).
+
+FILTRO 2 — STATUS (Coluna1)
+
+Excluir automaticamente linhas cujo valor em Coluna1 seja:
+
+FINALIZADA
+
+EXPEDIÇÃO
+
+COMERCIAL
+
+LOGÍSTICA
+
+QUALIDADE
+
+N/D
+
+Comparação case-insensitive.
+
+EXTRAÇÃO DE OPs
+
+Das linhas restantes:
+
+Extrair o valor da coluna CONCATENA
+
+Remover duplicidades
+
+Gerar uma lista interna de OPs válidas
+
+❌ Não exibir lista ao usuário
+✔ Usar internamente no sistema
+
+INTEGRAÇÃO COM O PLANO DE PRODUÇÃO
+
+Usar as OPs extraídas da SD4 para filtrar o Plano de Produção.
+
+Regra obrigatória:
+
+OP_do_Plano === OP_extraída_da_SD4
+
+
+Comparação literal, sem inferência.
+
+FLUXO FINAL AUTOMÁTICO
+
+Usuário cola TODO o SD4
+
+Usuário informa o código do material (ARRUMAR)
+
+Usuário cola o Plano de Produção
+
+Usuário clica em Processar
+
+Sistema:
+
+Filtra SD4
+
+Gera OPs válidas
+
+Aplica filtro no Plano
+
+Monta relatório final
+
+Usuário clica em Imprimir
+
+IMPRESSÃO
+
+A4
+
+Paisagem
+
+Layout fixo
+
+Visualização = impressão
+
+Permitir múltiplas páginas (frente e verso)
+
+RESTRIÇÕES
+
+Não usar banco de dados
+
+Não usar Excel no backend
+
+Não criar lógica adicional
+
+Não permitir OP manual quando SD4 for utilizada
+
+Executar exatamente conforme descrito
+
+RESULTADO ESPERADO
+
+Um único fluxo
+
+Zero Excel pesado
+
+Zero cópia manual de OP
+
+Relatório pronto para imprimir com poucos cliques

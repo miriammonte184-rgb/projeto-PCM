@@ -1,0 +1,114 @@
+Você esqueceu de exibir corretamente a coluna DESCRIÇÃO e o layout atual está desperdiçando espaço em colunas que não precisam de tanta largura. Corrija obrigatoriamente os pontos abaixo.
+
+PROBLEMA IDENTIFICADO
+
+A coluna DESCRIÇÃO não está aparecendo ou não tem espaço suficiente
+
+Outras colunas (Pedido, OP, Datas, Setor, Cod. Produto, Quantidade) possuem espaço em branco sobrando
+
+A Descrição pode ser longa e está ficando espremida ou invisível
+
+CORREÇÕES OBRIGATÓRIAS
+1️⃣ DESCRIÇÃO É PRIORIDADE
+
+A coluna DESCRIÇÃO deve existir e ser exibida
+
+Deve receber a maior parte da largura da tabela
+
+Pode conter texto grande
+
+Não aumentar altura da linha
+
+Não aumentar largura total da tabela
+
+Se a descrição for muito grande:
+✔ Pode cortar visualmente
+✔ Pode ocultar excesso
+❌ Não pode sumir
+❌ Não pode ficar ilegível
+
+CSS obrigatório:
+
+td.descricao {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+2️⃣ DIMINUIR ESPAÇO DAS OUTRAS COLUNAS
+
+Reduzir largura das colunas que hoje têm espaço vazio sobrando:
+
+Pedido → largura mínima
+
+OP → largura mínima (apenas números)
+
+Prog. / Entrega → largura curta (data)
+
+Cliente → largura média
+
+Cod. Produto → largura curta
+
+Setor → largura curta
+
+Quantidade → largura mínima
+
+Essas colunas NÃO devem competir com a Descrição por espaço.
+
+Exemplo de regra obrigatória:
+
+th, td {
+  padding: 4px 6px;
+  font-size: 11px;
+}
+
+3️⃣ LARGURA TOTAL FIXA
+
+A tabela deve ter largura fixa (100% da página A4 paisagem)
+
+Não pode esticar
+
+Não pode encolher
+
+Apenas redistribuir o espaço interno favorecendo a Descrição
+
+4️⃣ IMPRESSÃO NÃO PODE QUEBRAR O LAYOUT
+
+O layout impresso deve ser idêntico à visualização
+
+Não ajustar escala automaticamente
+
+Não reduzir fonte para caber
+
+CSS obrigatório:
+
+@media print {
+  table {
+    table-layout: fixed;
+    width: 100%;
+  }
+}
+
+RESULTADO ESPERADO
+
+Descrição finalmente visível e legível
+
+Colunas compactas e organizadas
+
+Nenhum espaço desperdiçado
+
+Layout limpo, técnico e profissional
+
+Impressão fiel ao PCM
+
+IMPORTANTE
+
+Não remover a coluna Descrição novamente
+
+Não aumentar altura das linhas
+
+Não criar layout responsivo
+
+Não alterar regras de filtro por OP
+
+Executar exatamente como descrito, sem adaptações.

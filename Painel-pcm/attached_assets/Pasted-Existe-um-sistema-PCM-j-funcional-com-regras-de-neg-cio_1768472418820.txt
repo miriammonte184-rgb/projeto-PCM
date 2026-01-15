@@ -1,0 +1,156 @@
+Existe um sistema PCM já funcional, com regras de negócio fechadas e validadas.
+O objetivo agora é ADAPTAR APENAS O VISUAL (PAINEL), mantendo toda a lógica intacta.
+
+⚠️ É proibido quebrar, simplificar ou alterar qualquer funcionalidade existente.
+
+OBJETIVO
+
+Adaptar o sistema atual para um painel moderno e profissional
+
+Melhorar organização visual e experiência de uso
+
+Manter 100% do fluxo SD4 → OPs → Plano de Produção → Impressão
+
+Preparar a interface para futuras funções
+
+FUNCIONALIDADES QUE DEVEM SER PRESERVADAS (NÃO ALTERAR)
+
+O sistema já possui e DEVE CONTINUAR POSSUINDO:
+
+Campo para colar TODO o SD4
+
+Campo para informar o código do material (ARRUMAR)
+
+Campo para colar o Plano de Produção
+
+Processamento automático:
+
+Filtro por ARRUMAR
+
+Exclusão por status (Coluna1)
+
+Extração de OP pela coluna CONCATENA
+
+Filtro literal de OP no Plano
+
+Layout de impressão A4 paisagem
+
+OP e Descrição visíveis
+
+Botão Imprimir com window.print()
+
+❌ Não remover
+❌ Não renomear campos internos
+❌ Não mudar regras de comparação
+
+ADAPTAÇÃO DO PAINEL (VISUAL)
+
+Como referência, o painel desejado tem características de dashboard corporativo moderno, mesmo sem imagem.
+
+O novo painel deve:
+
+Ter visual limpo e profissional
+
+Aparência de sistema industrial / PCM / ERP
+
+Organização por cards ou seções bem definidas
+
+Hierarquia visual clara (entrada → processamento → resultado)
+
+ESTRUTURA VISUAL SUGERIDA (SEM MUDAR FUNÇÃO)
+1️⃣ CARD: SD4
+
+Título claro
+
+Textarea grande
+
+Indicação visual “Cole aqui o SD4 completo”
+
+2️⃣ CARD: FILTRO DE MATERIAL
+
+Campo ARRUMAR em destaque
+
+Visual de campo-chave (importante)
+
+3️⃣ CARD: PLANO DE PRODUÇÃO
+
+Textarea grande
+
+Separado visualmente do SD4
+
+4️⃣ CARD: RESULTADO
+
+Tabela final
+
+Layout idêntico ao de impressão
+
+OP e Descrição em destaque
+
+5️⃣ AÇÕES
+
+Botão Processar
+
+Botão Imprimir
+
+Botões bem visíveis e alinhados
+
+REGRAS DE DESIGN (IMPORTANTES)
+
+Cores neutras (cinza, branco, azul)
+
+Tipografia corporativa (simples e legível)
+
+Espaçamentos consistentes
+
+Nada poluído
+
+Nada “site amador”
+
+Não usar animações exageradas
+
+REGRAS TÉCNICAS (NÃO QUEBRAR)
+
+Não refatorar a lógica existente
+
+Não mudar nomes de variáveis principais
+
+Não alterar fluxo de dados
+
+Separar estilo (CSS) de lógica (JS)
+
+O trabalho aqui é UI/UX, não regra de negócio.
+
+PREPARAÇÃO PARA FUTURAS FUNÇÕES
+
+O painel deve ser estruturado de forma que futuramente seja fácil adicionar:
+
+Novos filtros
+
+Novos relatórios
+
+Novas abas
+
+Histórico
+
+Exportações
+
+Sem precisar refazer tudo.
+
+RESULTADO ESPERADO
+
+Mesmo sistema
+
+Mesmo funcionamento
+
+Visual muito mais profissional
+
+Painel organizado
+
+Pronto para crescer
+
+IMPORTANTE
+
+Não pedir mais informações.
+Não alterar regras.
+Não “inventar” funcionalidades.
+Executar exatamente como descrito.

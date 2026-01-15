@@ -1,0 +1,166 @@
+Criar um sistema web moderno, rápido e visualmente profissional para o PCM, que substitua o uso pesado do Excel apenas na etapa de geração da “parte de trás” da solicitação de material.
+
+O sistema NÃO deve cruzar dados, NÃO deve inferir relações e NÃO deve fazer lógica adicional.
+
+FUNCIONAMENTO GERAL
+
+O sistema deve ter 3 áreas principais:
+
+1️⃣ ÁREA DE DADOS (PLANO DE PRODUÇÃO)
+
+Um campo grande de texto (textarea)
+
+O usuário irá colar todo o plano de produção exatamente como copiado do Excel
+
+O texto pode conter:
+
+Cabeçalho
+
+Muitas linhas
+
+Espaços
+
+O sistema deve ler o texto bruto, sem exigir CSV ou upload de arquivo
+
+Rótulo sugerido:
+
+Plano de Produção (cole aqui exatamente como vem do Excel)
+
+2️⃣ ÁREA DE OPs (FILTRO LITERAL)
+
+Um campo de texto separado
+
+O usuário irá colar uma ou mais OPs
+
+Uma OP por linha
+
+Exemplo de entrada válida:
+
+03994190
+04723410
+04723411
+04726402
+04726404
+
+REGRA ABSOLUTA:
+
+O sistema deve puxar somente as linhas cujo valor da coluna OP seja EXATAMENTE IGUAL a alguma das OPs digitadas
+
+Se a OP não existir no plano → não aparece
+
+Não mostrar mensagens de erro
+
+Não mostrar linhas vazias
+
+Comparação deve ser string exata, sem remover zeros, sem arredondar, sem “contém”.
+
+3️⃣ VISUALIZAÇÃO + IMPRESSÃO (LAYOUT FIXO)
+Tabela exibida na tela:
+
+Deve ser idêntica à planilha do PCM
+
+Ordem fixa de colunas:
+
+Pedido
+
+OP
+
+Entrega Programada
+
+Entrega
+
+Cliente
+
+Cod_Produto
+
+Setor
+
+Descrição
+
+Observação
+
+Quantidade
+
+REGRAS DE IMPRESSÃO (OBRIGATÓRIAS)
+
+Página A4
+
+Orientação paisagem
+
+Margens fixas
+
+Largura de coluna fixa
+
+Fonte fixa (similar ao Excel)
+
+Altura de linha fixa
+
+Visualização na tela = impressão final
+
+O sistema deve usar CSS de impressão (@media print) e @page para garantir que o resultado impresso seja exatamente igual ao que o Excel imprime hoje, sem redimensionar automaticamente.
+
+DESIGN (IMPORTANTE)
+
+O sistema deve ser:
+
+Moderno
+
+Profissional
+
+Limpo
+
+Com visual de sistema corporativo
+
+Cores neutras (cinza, azul, branco)
+
+Botões bem definidos
+
+Tipografia clara
+
+Nada de aparência amadora.
+
+BOTÕES NECESSÁRIOS
+
+Processar OPs
+
+Imprimir
+
+O botão Imprimir deve chamar diretamente:
+
+window.print()
+
+
+Sem gerar PDF intermediário.
+
+RESTRIÇÕES TÉCNICAS
+
+Não usar banco de dados
+
+Não usar Excel no backend
+
+Não usar bibliotecas pesadas
+
+Processamento deve ser em memória
+
+Sistema deve funcionar rápido mesmo com plano grande
+
+RESULTADO FINAL ESPERADO
+
+Usuário cola o plano
+
+Cola as OPs
+
+Clica em “Processar”
+
+Visualiza a “parte de trás” pronta
+
+Clica em “Imprimir”
+
+Sai exatamente como o PCM exige
+
+IMPORTANTE
+
+Não alterar regras.
+Não criar lógica adicional.
+Não adaptar layout automaticamente.
+Não inferir relações entre OPs.

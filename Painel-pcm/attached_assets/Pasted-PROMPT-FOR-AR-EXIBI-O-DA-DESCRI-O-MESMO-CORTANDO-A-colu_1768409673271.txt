@@ -1,0 +1,114 @@
+PROMPT — FORÇAR EXIBIÇÃO DA DESCRIÇÃO (MESMO CORTANDO)
+
+A coluna DESCRIÇÃO EXISTE NOS DADOS e está sendo lida, porém não está sendo exibida porque o layout não reservou espaço suficiente. Corrija isso obrigatoriamente conforme abaixo.
+
+REGRA PRINCIPAL (OBRIGATÓRIA)
+
+A DESCRIÇÃO DEVE SER EXIBIDA SEMPRE, independentemente do tamanho do texto.
+
+Mesmo que não caiba inteira
+
+Mesmo que precise ser cortada
+
+Mesmo que apareça apenas parte do texto
+
+❌ Nunca ocultar a coluna
+❌ Nunca deixar a célula vazia
+❌ Nunca remover a Descrição por falta de espaço
+
+LEITURA DOS DADOS (CONFIRMAR)
+
+A Descrição vem do Excel e deve continuar sendo lida normalmente:
+
+const descricao = colunas[7] ? colunas[7].trim() : '';
+
+
+Se existir conteúdo em colunas[7], ele deve aparecer visualmente.
+
+AJUSTE DE ESPAÇO (CRÍTICO)
+
+Você deve reduzir ao máximo o espaço das outras colunas para liberar área para a Descrição.
+
+Diminuir agressivamente:
+
+Pedido
+
+OP
+
+Prog.
+
+Entrega
+
+Cód. Prod.
+
+Setor
+
+Qtd
+
+Essas colunas:
+
+São curtas
+
+Não precisam de largura grande
+
+Não podem roubar espaço da Descrição
+
+A Descrição deve ser a MAIOR coluna da tabela.
+
+COMPORTAMENTO VISUAL DA DESCRIÇÃO
+
+Se o texto for maior que o espaço disponível:
+
+✔ Mostrar o início do texto
+✔ Cortar o excesso visualmente
+✔ Manter a célula alinhada
+
+CSS obrigatório:
+
+td.descricao {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+⚠️ Isso é intencional: cortar é aceitável, sumir não é.
+
+REGRA DE LAYOUT (NÃO NEGOCIÁVEL)
+
+A largura total da tabela NÃO pode aumentar
+
+Não aumentar altura da linha
+
+Não reduzir fonte automaticamente
+
+Apenas redistribuir o espaço interno
+
+CSS obrigatório:
+
+table {
+  table-layout: fixed;
+  width: 100%;
+}
+
+RESULTADO ESPERADO
+
+A Descrição passa a aparecer em todas as linhas
+
+Mesmo textos longos aparecem (ainda que cortados)
+
+Colunas compactas, sem espaços em branco inúteis
+
+Layout limpo, técnico e profissional
+
+Impressão fiel ao padrão do PCM
+
+IMPORTANTE
+
+Não ocultar Descrição em nenhuma hipótese
+
+Não remover a coluna novamente
+
+Não criar lógica condicional para esconder texto
+
+Executar exatamente como descrito
